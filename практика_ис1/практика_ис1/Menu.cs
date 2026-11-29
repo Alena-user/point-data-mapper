@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Diagnostics.CodeAnalysis;
 
 
 namespace практика_ис1
@@ -16,6 +15,7 @@ namespace практика_ис1
         private Factory factory;
         private FileManager fileManager;
         private List<MenuItem> menuItems;
+        private bool isRunning = true;
         public Menu(Factory factory, FileManager fileManager)
         {
             this.factory = factory;
@@ -32,47 +32,28 @@ namespace практика_ис1
             new MenuItem(2, "Вывод списка всех объектов", factory.PrintAll), 
             new MenuItem(3, "Чтение из файла", LoadFromFile),
             new MenuItem(4, "Запись в файл", SaveToFile),
-            new MenuItem(5, "Выход", ) 
+            new MenuItem(5, "Выход", Stop) 
         };
         }
         public void Run()
         {
-            while (true)
+            while (isRunning)
             {
                 PrintMenu();
-                int choice;
-                try
+                if (!TryGetChoice(out int choice))
                 {
-                    choice = int.Parse(Console.ReadLine());
-                }
-                catch (FormatException)
-                {
-                    Logger.Instance.LogError("Для выбора введите число от 1 до 5");
-                    //Console.WriteLine("Для выбора введите число от 1 до 5");
+                    Console.WriteLine("Введите число от 1 до 5");
                     continue;
                 }
-                MenuItem selectedItem = menuItems.Find(item => item.Id == choice);
-                selectedItem.Method();
-                //switch (choice)
-                //{
-                //    case 1:
-                //        ReadFromConsole();
-                //        break;
-                //    case 2:
-                //        factory.PrintAll();
-                //        break;
-                //    case 3:
-                //        LoadFromFile();
-                //        break;
-                //    case 4:
-                //        SaveToFile();
-                //        break;
-                //    case 5:
-                //        return;
-                //    default:
-                //        Console.WriteLine("Такого пункта нет в меню");
-                //        break;
-                //}
+                MenuItem selectedItem = menuItems.Find(item=>item.Id==choice);
+                if (selectedItem != null)
+                {
+                    selectedItem.Method();
+                }
+                else 
+                {
+                    Console.WriteLine("Такого пункта нет в меню");
+                }
             }
         }
         private void PrintMenu()
@@ -84,6 +65,25 @@ namespace практика_ис1
                 Console.WriteLine($"{item.Id}. {item.Name}");
             }
             Console.Write("Ваш выбор: ");
+        }
+
+        private bool TryGetChoice(out int choice)
+        {
+            try
+            {
+                choice = int.Parse(Console.ReadLine());
+                return true;
+            }
+            catch(FormatException)
+            {
+                choice = -1;
+                return false;
+            }
+        }
+
+        private void Stop()
+        {
+            isRunning = false;
         }
 
         private void ReadFromConsole()
@@ -187,7 +187,7 @@ namespace практика_ис1
                 //Console.WriteLine("Ошибка записи в файл: " + e.Message);
             }
         }
-        public static int GetSum([NotNull] List<int> nums)
+        public static int GetSum(List<int> nums)
         {
             throw new NotImplementedException();
         }
