@@ -33,6 +33,11 @@ dotnet build "практика_ис1.slnx" --configuration Release --no-restore
 dotnet run --project "практика_ис1" --configuration Release --no-build
 ```
 4. Запуск тестов из терминала.
+Соберите тестовый проект.
+```bash
+dotnet build "ProjectTests\ProjectTests.csproj" --configuration Release
+```
+Запустите тесты в консоли.
 ```bash
 dotnet test "ProjectTests/ProjectTests.csproj" --configuration Release --no-build
 ```
