@@ -13,10 +13,16 @@ using System.Threading.Tasks;
 
 namespace практика_ис1
 {
+    /// <summary>
+    /// Точка входа консольного приложения.
+    /// </summary>
     [ExcludeFromCodeCoverage]
     internal class Program
     {
-
+        /// <summary>
+        /// Инициализирует компоненты приложения и запускает интерактивное меню.
+        /// </summary>
+        /// <param name="args">Аргументы командной строки.</param>
         static void Main(string[] args)
         {
             Factory factory = new Factory();

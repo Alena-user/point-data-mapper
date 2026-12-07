@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace практика_ис1
 {
+    /// <summary>
+    /// Задает доступные цвета точек.
+    /// </summary>
     public enum PointColor
     {
         Red,

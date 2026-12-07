@@ -10,10 +10,23 @@ using Microsoft.SqlServer.Server;
 
 namespace практика_ис1
 {
+    /// <summary>
+    /// Фабрика для создания объектов точек по их текстовому описанию и управления коллекцией.
+    /// </summary>
     public class Factory
     {
+        /// <summary>
+        /// Список созданных объектов точек.
+        /// </summary>
         public List<Point> points = new List<Point>();
 
+        /// <summary>
+        /// Создает экземпляр точки нужного типа на основе строки параметров.
+        /// </summary>
+        /// <param name="line">Строка с типом объекта и его характеристиками через пробел.</param>
+        /// <returns>Созданный объект типа <see cref="Point"/> или его наследника.</returns>
+        /// <exception cref="ArgumentNullException">Выбрасывается, если передана строка <c>null</c>.</exception>
+        /// <exception cref="FormatException">Выбрасывается при пустой строке, нехватке полей или неизвестном типе.</exception>
         public Point CreateObject(string line)
         {
             if (line == null)
@@ -34,6 +47,11 @@ namespace практика_ис1
             throw new FormatException("Не существует такого типа объекта");
         }
 
+        /// <summary>
+        /// Извлекает базовые параметры (x, y, color), характерные для всех видов точек, из массива.
+        /// </summary>
+        /// <param name="characteristic">Массив характеристик точки.</param>
+        /// <returns>Кортеж с координатами <c>x</c>, <c>y</c> и цветом <see cref="PointColor"/>.</returns>
         private (double x, double y, PointColor color) ParseBase(string[] characteristic)
         {
             double x = double.Parse(characteristic[1], CultureInfo.InvariantCulture);
@@ -77,6 +95,9 @@ namespace практика_ис1
             return new Point3D(x,y,color, z, isSelected, id);
         }
 
+        /// <summary>
+        /// Выводит в консоль информацию о всех созданных объектах.
+        /// </summary>
         public void PrintAll()
         {
             foreach (Point p in points)
@@ -85,7 +106,11 @@ namespace практика_ис1
             }
         }
 
-        
+        /// <summary>
+        /// Сжимает повторяющиеся пробелы в строке до одиночных.
+        /// </summary>
+        /// <param name="line">Исходная строка с данными о точке.</param>
+        /// <returns>Эта же строка, очищенная от лишних пробелов.</returns>
         private string CleanSpaces(string line) 
         {
             while (line.Contains("  "))
@@ -95,39 +120,14 @@ namespace практика_ис1
             return line;
         }
 
+        /// <summary>
+        /// Добавляет готовый объект точки в список.
+        /// </summary>
+        /// <param name="point">Добавляемый объект точки.</param>
         public void AddObject(Point point)
         {
             points.Add(point);
         }
-
-        //public Line S(List<Point> points)
-        //{
-        //    double mini = 0;
-        //    Line ans = null;
-        //    for (int i = 0; i < points.Count; i++)
-        //    {
-        //        for (int i2 = 1; i2 < points.Count; i2++)
-        //        {
-        //            double Leight = Math.Sqrt((points[i].X) * (points[i2].X) + (points[i].Y) * (points[i2].Y));
-        //            if (Leight > mini)
-        //            {
-        //                ans = new Line(); 
-        //                ans.point1 = points[i];
-        //                ans.point2 = points[i];
-        //            }
-        //        }
-        //    }
-        //    return ans;
-        //}
-
-        //public Line CreateLine(Point point1, Point point2)
-        //{
-        //    Line line1 = new Line();
-
-        //    line1.point1 = point1;
-        //    line1.point2 = point2;
-        //    return line1;
-        //}
 
     }
 }

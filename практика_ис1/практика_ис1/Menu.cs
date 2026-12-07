@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace практика_ис1
 {
+    /// <summary>
+    /// Управляет консольным меню и взаимодействием пользователя с фабрикой объектов и файлами.
+    /// </summary>
     [ExcludeFromCodeCoverage]
     public class Menu
     {
@@ -16,6 +19,12 @@ namespace практика_ис1
         private FileManager fileManager;
         private List<MenuItem> menuItems;
         private bool isRunning = true;
+
+        /// <summary>
+        /// Инициализирует меню с указанными фабрикой объектов и файловым менеджером.
+        /// </summary>
+        /// <param name="factory">Фабрика для создания и хранения точек.</param>
+        /// <param name="fileManager">Менеджер для чтения и записи файлов.</param>
         public Menu(Factory factory, FileManager fileManager)
         {
             this.factory = factory;
@@ -35,6 +44,10 @@ namespace практика_ис1
             new MenuItem(5, "Выход", Stop) 
         };
         }
+
+        /// <summary>
+        /// Запускает основной цикл работы консольного меню до выбора пункта выхода.
+        /// </summary>
         public void Run()
         {
             while (isRunning)
@@ -56,6 +69,10 @@ namespace практика_ис1
                 }
             }
         }
+
+        /// <summary>
+        /// Выводит в консоль список пунктов меню и приглашение к выбору.
+        /// </summary>
         private void PrintMenu()
         {
             Console.WriteLine();
@@ -81,11 +98,17 @@ namespace практика_ис1
             }
         }
 
+        /// <summary>
+        /// Останавливает цикл работы меню.
+        /// </summary>
         private void Stop()
         {
             isRunning = false;
         }
 
+        /// <summary>
+        /// Считывает описание точки из консоли, создаёт объект и добавляет его в коллекцию.
+        /// </summary>
         private void ReadFromConsole()
         {
             Console.Write("Введите данные через пробел в формате: тип точки(Point/ NamedPoint/ DatedPoint/ Point3D), x, y, color, name(для NamedPoint), date(для DatedPoint), (z, id, isSelected) - для Point3D: ");
@@ -108,6 +131,9 @@ namespace практика_ис1
             
         }
 
+        /// <summary>
+        /// Загружает строки из указанного файла и добавляет корректные объекты точек в коллекцию.
+        /// </summary>
         private void LoadFromFile()
         {
             Console.Write("Введите путь к файлу: ");
@@ -156,6 +182,10 @@ namespace практика_ис1
                 //Console.WriteLine("Ошибка чтения файла: " + e.Message);
             }
         }
+
+        /// <summary>
+        /// Преобразует сохранённые точки в текстовый формат и записывает их в указанный файл.
+        /// </summary>
         private void SaveToFile()
         {
             Console.Write("Введите путь к файлу: ");
